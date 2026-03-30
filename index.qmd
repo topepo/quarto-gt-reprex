@@ -1,0 +1,93 @@
+```{r}
+#| label: preface-setup
+#| include: false
+source("R/_common.R")
+
+set_options()
+```
+
+```{r}
+#| label: cls-trees-setup
+#| include: false
+
+source("R/_common.R")
+source("R/_themes.R")
+source("R/_themes_ggplot.R")
+source("R/_themes_gt.R")
+
+# ------------------------------------------------------------------------------
+# Required packages
+require(dplyr)
+
+library(ggplot2)
+library(gt)
+library(gtExtras)
+
+
+# ------------------------------------------------------------------------------
+# set options
+
+set_options()
+theme_set(thm_lt)
+
+# ------------------------------------------------------------------------------
+# load data
+
+load("tree_bt_stats.RData")
+```
+
+
+::: columns
+::::: {.column width="10%"}
+:::::
+
+::::: {.column width="80%"}
+::::::: {#tbl-tree-statistics}
+```{r}
+#| label: tree-statistics
+#| echo: false
+theme_set(theme_bw())
+tree_bt_stats |>
+  dplyr::select(
+    Model, 
+    Estimate_brier_class, Lower_brier_class, Upper_brier_class, data_brier_class, 
+    Estimate_roc_auc, , Lower_roc_auc, Upper_roc_auc, data_roc_auc
+  ) |>
+  gt() |> 
+  gt_plt_dist(
+    column = data_brier_class,
+    type = "density",
+    fill_color = "yellow",
+    line_color = "white",
+    fig_dim = c(5, 30)       
+  ) |>
+  gt_plt_dist(
+    column = data_roc_auc,
+    type = "density",
+    fill_color = "lightblue",
+    line_color = "darkblue",
+    fig_dim = c(5, 30)         
+  ) |>
+  fmt_number(columns = c(-Model, starts_with("data")), decimals = 3) |> 
+  cols_label(
+    starts_with("Lower") ~ "Lower CI",
+    starts_with("Upper") ~ "Upper CI",
+    starts_with("Estimate") ~ "Estimate",
+    starts_with("data") ~ "Bootstrap"
+  ) |> 
+  tab_spanner(label = "Brier Score", columns = c(contains("brier"))) |>
+  tab_spanner(label = "ROC AUC", columns = c(contains("roc_"))) |> 
+  tab_options(
+    table.background.color = "transparent"
+  )
+```
+
+Performance statistics for the best candidates of each tree model. The limits are 90% confidence intervals.
+
+:::::::
+:::::
+
+::::: {.column width="10%"}
+:::::
+:::
+

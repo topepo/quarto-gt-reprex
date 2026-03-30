@@ -1,0 +1,26 @@
+---
+knitr:
+  opts_chunk:
+    cache.path: "../_cache/cls-imbalance/"
+---
+
+# Class Imbalances {#sec-cls-imbalances}
+
+```{r}
+#| label: cls-imbalance-setup
+#| include: false
+
+source("../R/_common.R")
+
+# ------------------------------------------------------------------------------
+
+library(tidymodels)
+library(mirai)
+
+# ------------------------------------------------------------------------------
+# set options
+
+tidymodels_prefer()
+set_options()
+daemons(parallel::detectCores())
+```

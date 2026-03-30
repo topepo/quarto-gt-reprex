@@ -1,0 +1,12 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Applied Machine Learning for Tabular Data",
+    "section": "",
+    "text": "Model\n\nBrier Score\n\n\nROC AUC\n\n\n\nEstimate\nLower CI\nUpper CI\nBootstrap\nEstimate\nLower CI\nUpper CI\nBootstrap\n\n\n\n\nC5.0\n0.097\n0.091\n0.103\n\n    \n\n0.925\n0.918\n0.932\n\n    \n\n\n\nCART\n0.098\n0.093\n0.104\n\n    \n\n0.929\n0.922\n0.935\n\n    \n\n\n\nConditional Inference\n0.098\n0.092\n0.103\n\n    \n\n0.924\n0.917\n0.931\n\n    \n\n\n\nOblique\n0.107\n0.101\n0.113\n\n    \n\n0.922\n0.916\n0.929\n\n    \n\n\n\n\n\n\n\n\n\n\nTable 1: Performance statistics for the best candidates of each tree model. The limits are 90% confidence intervals.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>------------------------------------------------------------------------------</span>"
+    ]
+  }
+]
